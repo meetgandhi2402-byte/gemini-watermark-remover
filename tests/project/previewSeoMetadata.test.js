@@ -49,6 +49,12 @@ test('image and video pages should load the configured AdSense Auto ads script',
     }
 });
 
+test('ads.txt should authorize the configured AdSense publisher with Google', async () => {
+    const adsTxt = await readText('public/ads.txt');
+
+    assert.equal(adsTxt, 'google.com, pub-9172447280236259, DIRECT, f08c47fec0942fa0\n');
+});
+
 test('public root page should provide the userscript download', async () => {
     const html = await readText('public/index.html');
 
