@@ -23,29 +23,29 @@ import {
 } from './shared/debugFileHandoff.js';
 
 const TEXT = {
-    loading: '正在加载资源...',
-    size: '尺寸',
-    watermark: '检测到的水印',
-    position: '位置',
-    status: '状态',
-    removed: '水印已移除',
-    skipped: '未检测到可移除水印，已保留原图',
-    visibleResidual: '已处理，可能仍有可见残影',
-    possibleContentDamage: '已生成最佳结果，请检查水印区域',
-    mixedQualityWarning: '已生成最佳结果，可能有残影或局部失真',
-    unsupported: '浏览器不支持复制图片',
-    copied: '已复制！',
-    copy: '复制结果',
-    copyFailed: '复制失败',
-    unsupportedFile: '请选择 JPG、PNG、WebP 图片，或 MP4/WebM/MOV 视频。',
-    fileTooLarge: '图片调试入口暂不处理超过 20MB 的图片。视频会进入视频调试页。',
-    skippedLargeImages: '已跳过超过 20MB 的图片。',
-    handoffVideo: '正在进入视频调试流程...',
-    progress: '处理进度',
-    pending: '等待处理',
-    loadingImage: '读取图片...',
-    processing: '正在处理...',
-    processFailed: '处理失败'
+    loading: 'Loading resources...',
+    size: 'Size',
+    watermark: 'Detected Watermark',
+    position: 'Position',
+    status: 'Status',
+    removed: 'Watermark removed',
+    skipped: 'No removable watermark detected; the original image was kept',
+    visibleResidual: 'Processed, but some visible residue may remain',
+    possibleContentDamage: 'Best result produced; check the watermark area',
+    mixedQualityWarning: 'Best result produced; some residue or localized distortion may remain',
+    unsupported: 'This browser does not support copying images',
+    copied: 'Copied!',
+    copy: 'Copy Result',
+    copyFailed: 'Copy failed',
+    unsupportedFile: 'Choose a JPG, PNG, or WebP image, or an MP4, WebM, or MOV video.',
+    fileTooLarge: 'The image preview does not support images larger than 20 MB. Videos open in the video preview.',
+    skippedLargeImages: 'Images larger than 20 MB were skipped.',
+    handoffVideo: 'Opening the video preview...',
+    progress: 'Progress',
+    pending: 'Waiting to process',
+    loadingImage: 'Loading image...',
+    processing: 'Processing...',
+    processFailed: 'Processing failed'
 };
 
 let enginePromise = null;
@@ -305,7 +305,7 @@ async function routeVideoFile(file) {
     } catch (error) {
         hideLoading();
         console.error(error);
-        setStatusMessage(error.message || '无法进入视频调试流程，请打开视频页后重新选择文件。', 'warn');
+        setStatusMessage(error.message || 'Could not open the video preview. Open the video page and choose the file again.', 'warn');
     }
 }
 
@@ -320,7 +320,7 @@ async function consumePendingImageHandoff() {
         window.history.replaceState(null, '', window.location.pathname);
     } catch (error) {
         console.warn('image handoff unavailable:', error);
-        setStatusMessage(error.message || '读取图片暂存失败，请重新选择文件。', 'warn');
+        setStatusMessage(error.message || 'Could not read the staged image. Choose the file again.', 'warn');
     }
 }
 
@@ -405,11 +405,11 @@ function createImageCard(item) {
     card.innerHTML = `
         <div class="batch-comparison">
             <div class="batch-pane original">
-                <span class="batch-pane-label">原图</span>
+                <span class="batch-pane-label">Original</span>
                 <img id="original-${item.id}" class="batch-image" draggable="false" alt="" />
             </div>
             <div class="batch-pane processed">
-                <span class="batch-pane-label">处理后</span>
+                <span class="batch-pane-label">Processed</span>
                 <img id="processed-${item.id}" class="batch-image" draggable="false" alt="" />
             </div>
         </div>
@@ -423,7 +423,7 @@ function createImageCard(item) {
                 <span>${TEXT.copy}</span>
             </button>
             <button id="download-${item.id}" class="batch-button secondary" style="display: none;">
-                下载结果
+                Download Result
             </button>
         </div>
     `;

@@ -16,6 +16,24 @@ test('public root page should stay noindex with canonical pointed to the officia
     );
 });
 
+test('website and preview pages should use English language metadata and copy', async () => {
+    for (const relativePath of [
+        'public/index.html',
+        'public/dev-preview.html',
+        'public/video-preview.html',
+        'public/tampermonkey-worker-probe.html'
+    ]) {
+        const html = await readText(relativePath);
+        assert.match(html, /<html\s+lang="en"/i, `${relativePath} should declare English`);
+        assert.doesNotMatch(html, /[\u3400-\u9fff]/, `${relativePath} should contain English copy`);
+    }
+
+    for (const relativePath of ['src/app.js', 'src/video-app.js']) {
+        const source = await readText(relativePath);
+        assert.doesNotMatch(source, /[\u3400-\u9fff]/, `${relativePath} should contain English UI strings`);
+    }
+});
+
 test('public root page should point users to the official website, userscript, and retained internal preview page', async () => {
     const html = await readText('public/index.html');
 
