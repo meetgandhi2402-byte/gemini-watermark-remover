@@ -171,7 +171,7 @@ This tool targets Gemini's visible watermark (the semi-transparent logo in the b
 
 ### Browser App
 
-The static browser app is available at the site root, with the image tool at `/dev-preview.html` and video tool at `/video-preview.html`. Image and video processing runs locally in the browser; files are not uploaded.
+The static browser app is available at the site root and `/dev-preview.html`, with the video tool at `/video-preview.html`. The production build publishes the image tool as `dist/index.html`. Image and video processing runs locally in the browser; files are not uploaded.
 
 Vercel and Render configuration files are included. Both build the static site into `dist/` and route `/` to the image tool.
 

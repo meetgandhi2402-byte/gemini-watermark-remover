@@ -172,6 +172,7 @@ const copyAssetsPlugin = {
       console.log('📂 Syncing static assets...');
       try {
         cpSync('public', 'dist', { recursive: true });
+        cpSync('public/dev-preview.html', 'dist/index.html');
       } catch (err) {
         console.error('❌ Asset copy failed:', err);
       }

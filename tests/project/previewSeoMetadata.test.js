@@ -47,11 +47,13 @@ test('public root page should provide the userscript download', async () => {
 test('Vercel and Render should publish the built app and route the site root to the image tool', async () => {
     const vercel = JSON.parse(await readText('vercel.json'));
     const render = await readText('render.yaml');
+    const build = await readText('build.js');
 
     assert.equal(vercel.outputDirectory, 'dist');
     assert.equal(vercel.rewrites.find((route) => route.source === '/')?.destination, '/dev-preview.html');
     assert.match(vercel.installCommand, /pnpm install --frozen-lockfile/);
     assert.match(vercel.buildCommand, /pnpm build/);
+    assert.match(build, /cpSync\('public\/dev-preview\.html', 'dist\/index\.html'\)/);
     assert.match(render, /runtime:\s*static/);
     assert.match(render, /staticPublishPath:\s*\.\/dist/);
     assert.match(render, /source:\s*\/\s*\n\s+destination:\s*\/dev-preview\.html/);
