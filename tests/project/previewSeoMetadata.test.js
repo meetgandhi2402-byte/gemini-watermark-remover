@@ -6,14 +6,13 @@ async function readText(relativePath) {
     return readFile(new URL(`../../${relativePath}`, import.meta.url), 'utf8');
 }
 
-test('public root page should stay noindex with canonical pointed to the official website', async () => {
+test('public root page should describe the browser app and link to image and video tools', async () => {
     const html = await readText('public/index.html');
 
-    assert.match(html, /<meta\s+name="robots"\s+content="[^"]*noindex[^"]*nofollow[^"]*"/i);
-    assert.match(
-        html,
-        /<link\s+rel="canonical"\s+href="https:\/\/geminiwatermarkremover\.io\/"\s*\/?>/i
-    );
+    assert.match(html, /href="\.\/dev-preview\.html"/i);
+    assert.match(html, /href="\.\/video-preview\.html"/i);
+    assert.match(html, /Your files stay on your device/i);
+    assert.doesNotMatch(html, /name="robots"|rel="canonical"/i);
 });
 
 test('website and preview pages should use English language metadata and copy', async () => {
@@ -28,18 +27,35 @@ test('website and preview pages should use English language metadata and copy', 
         assert.doesNotMatch(html, /[\u3400-\u9fff]/, `${relativePath} should contain English copy`);
     }
 
+    for (const relativePath of ['public/dev-preview.html', 'public/video-preview.html']) {
+        const html = await readText(relativePath);
+        assert.doesNotMatch(html, /<meta\s+name="robots"\s+content="[^"]*noindex/i);
+    }
+
     for (const relativePath of ['src/app.js', 'src/video-app.js']) {
         const source = await readText(relativePath);
         assert.doesNotMatch(source, /[\u3400-\u9fff]/, `${relativePath} should contain English UI strings`);
     }
 });
 
-test('public root page should point users to the official website, userscript, and retained internal preview page', async () => {
+test('public root page should provide the userscript download', async () => {
     const html = await readText('public/index.html');
 
-    assert.match(html, /href="https:\/\/geminiwatermarkremover\.io\/"/i);
     assert.match(html, /href="userscript\/gemini-watermark-remover\.user\.js"/i);
-    assert.match(html, /href="\.\/dev-preview\.html"|href="dev-preview\.html"/i);
+});
+
+test('Vercel and Render should publish the built app and route the site root to the image tool', async () => {
+    const vercel = JSON.parse(await readText('vercel.json'));
+    const render = await readText('render.yaml');
+
+    assert.equal(vercel.outputDirectory, 'dist');
+    assert.equal(vercel.rewrites.find((route) => route.source === '/')?.destination, '/dev-preview.html');
+    assert.match(vercel.installCommand, /pnpm install --frozen-lockfile/);
+    assert.match(vercel.buildCommand, /pnpm build/);
+    assert.match(render, /runtime:\s*static/);
+    assert.match(render, /staticPublishPath:\s*\.\/dist/);
+    assert.match(render, /source:\s*\/\s*\n\s+destination:\s*\/dev-preview\.html/);
+    assert.match(render, /Cross-Origin-Embedder-Policy/);
 });
 
 test('internal dev preview page should retain the browser preview app entry', async () => {

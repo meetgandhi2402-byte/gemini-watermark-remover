@@ -4,9 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gemini Watermark Remover</title>
-  <meta name="description" content="Official site entry for Gemini Watermark Remover. The public website lives on geminiwatermarkremover.io.">
-  <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="https://geminiwatermarkremover.io/">
+  <meta name="description" content="Remove Gemini image and video watermarks locally in your browser. Your files stay on your device.">
   <style>
     :root {
       color-scheme: light dark;
@@ -145,24 +143,23 @@
 </head>
 <body>
   <main>
-    <div class="eyebrow">Public Entry</div>
+    <div class="eyebrow">Private Browser-Based Processing</div>
     <h1>Gemini Watermark Remover</h1>
     <p>
-      The project website has moved to a separate closed-source site. This repository provides the userscript, local debugging assets, and an internal browser preview; its root page is not a public developer preview.
+      Remove Gemini-generated image and video watermarks privately in your browser. Your files stay on your device and are never uploaded.
     </p>
 
     <div class="actions">
       <div class="primary-actions">
-        <a class="button primary" href="https://geminiwatermarkremover.io/" target="_blank" rel="noopener noreferrer">Visit the Website</a>
+        <a class="button primary" href="./dev-preview.html">Remove Image Watermarks</a>
+        <a class="button secondary" href="./video-preview.html">Remove Video Watermarks</a>
         <a class="button secondary" href="userscript/gemini-watermark-remover.user.js" target="_blank">Install Userscript</a>
-        <a class="button secondary" href="./dev-preview.html">Internal Preview</a>
       </div>
     </div>
 
     <div class="notes">
-      <div>Website: <code>https://geminiwatermarkremover.io/</code></div>
-      <div>For local debugging, <code>pnpm dev</code> serves the userscript, probe pages, and internal preview.</div>
-      <div>This entry page uses <code>noindex, nofollow</code> to avoid duplicating the public website.</div>
+      <div>Image and video processing runs locally in your browser. Your files are not uploaded.</div>
+      <div>For local development, run <code>corepack pnpm install</code> and <code>corepack pnpm dev</code>.</div>
     </div>
   </main>
 </body>

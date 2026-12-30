@@ -169,13 +169,11 @@ This tool targets Gemini's visible watermark (the semi-transparent logo in the b
 
 👉 **[pilio.ai/image-watermark-remover](https://pilio.ai/image-watermark-remover)**
 
-### Developer Preview
+### Browser App
 
-The repository still keeps a local internal preview harness at `/dev-preview.html` for single-image comparison, copy, and download verification.
+The static browser app is available at the site root, with the image tool at `/dev-preview.html` and video tool at `/video-preview.html`. Image and video processing runs locally in the browser; files are not uploaded.
 
-- This is a retained internal debugging surface, not the public product website.
-- The root path `/` now only redirects users toward the official website, the userscript artifact, and the internal preview page.
-- Public-facing usage should prefer the official website or the userscript instead of this local preview harness.
+Vercel and Render configuration files are included. Both build the static site into `dist/` and route `/` to the image tool.
 
 ## Development
 
@@ -195,9 +193,9 @@ pnpm serve
 
 Notes:
 
-- The root path `/` is now a lightweight entry page that points to the official website, the userscript artifact, and the retained internal preview page.
-- The internal browser preview harness lives at `/dev-preview.html`, is now kept as a static Chinese-only single-image compare harness for local algorithm/UI debugging, and no longer maintains public-facing locale or theme-switching features.
-- `pnpm dev` / `pnpm serve` still host the userscript, probe pages, and these static assets.
+- The Vercel and Render root routes point to the image tool at `/dev-preview.html`.
+- `pnpm dev` serves the image tool at `/`, plus the video tool, userscript, and probe pages.
+- Production hosting uses `pnpm build` and publishes the generated `dist/` directory.
 - For GitHub issues with Release-hosted samples, `pnpm issue:verify -- --issue <number>` reuses the `gh` login, caches and verifies the samples, and generates a reviewable comment draft. See [GitHub issue sample verification](docs/github-issue-verification.zh.md).
 
 ### Tampermonkey Debugging on macOS
