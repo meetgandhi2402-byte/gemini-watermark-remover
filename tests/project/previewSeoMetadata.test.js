@@ -38,6 +38,17 @@ test('website and preview pages should use English language metadata and copy', 
     }
 });
 
+test('image and video pages should load the configured AdSense Auto ads script', async () => {
+    for (const relativePath of ['public/dev-preview.html', 'public/video-preview.html']) {
+        const html = await readText(relativePath);
+        assert.match(
+            html,
+            /<script\s+async\s+src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-9172447280236259"\s+crossorigin="anonymous"><\/script>/i,
+            `${relativePath} should load the AdSense script for the configured publisher`
+        );
+    }
+});
+
 test('public root page should provide the userscript download', async () => {
     const html = await readText('public/index.html');
 
