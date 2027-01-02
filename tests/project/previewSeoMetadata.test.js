@@ -81,8 +81,21 @@ test('internal dev preview page should retain the browser preview app entry', as
     const html = await readText('public/dev-preview.html');
 
     assert.match(html, /id="uploadArea"/i);
+    assert.match(html, /id="pasteArea"[^>]+tabindex="0"/i);
+    assert.match(await readText('public/dev-preview.css'), /\.paste-area:focus-visible/);
+    assert.match(html, /press Ctrl\+V or ⌘\+V to process it/i);
     assert.match(html, /id="comparisonContainer"/i);
     assert.match(html, /<script\s+src="app\.js"><\/script>/i);
+});
+
+test('successful image and video downloads return users to the homepage', async () => {
+    const imageApp = await readText('src/app.js');
+    const videoApp = await readText('src/video-app.js');
+
+    assert.match(imageApp, /a\.click\(\);\s*window\.setTimeout\(\(\) => window\.location\.assign\('\/'\), 1500\);/);
+    assert.match(videoApp, /function returnHomeAfterDownload\(\)[\s\S]*?window\.location\.assign\('\/'\)/);
+    assert.match(videoApp, /if \(summary\.done > 0\) returnHomeAfterDownload\(\)/);
+    assert.match(videoApp, /else returnHomeAfterDownload\(\)/);
 });
 
 test('internal dev preview page should not depend on external Tailwind CDN', async () => {

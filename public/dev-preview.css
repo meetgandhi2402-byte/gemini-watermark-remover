@@ -132,6 +132,22 @@ a {
 .border-gray-100 { border-color: #f3f4f6; }
 .border-gray-200 { border-color: #e5e7eb; }
 .border-primary { border-color: var(--primary); }
+.paste-area {
+  margin-top: 0.75rem;
+  border: 2px dashed rgba(16, 185, 129, 0.35);
+  border-radius: 0.75rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  cursor: text;
+  transition: border-color 150ms ease;
+}
+.paste-area:hover { border-color: var(--primary); }
+.paste-area:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.paste-area p { margin: 0; }
+.paste-area p + p { margin-top: 0.25rem; }
 .bg-white { background-color: #fff; }
 .bg-white\/80 { background-color: rgba(255, 255, 255, 0.8); }
 .bg-white\/90 { background-color: rgba(255, 255, 255, 0.9); }

@@ -56,6 +56,7 @@ let processedCount = 0;
 let activeBatchId = 0;
 
 const uploadArea = document.getElementById('uploadArea');
+const pasteArea = document.getElementById('pasteArea');
 const fileInput = document.getElementById('fileInput');
 const singlePreview = document.getElementById('singlePreview');
 const multiPreview = document.getElementById('multiPreview');
@@ -151,6 +152,7 @@ async function init() {
 
 function setupEventListeners() {
     uploadArea.addEventListener('click', () => fileInput.click());
+    pasteArea.addEventListener('click', () => pasteArea.focus());
     fileInput.addEventListener('change', handleFileSelect);
 
     document.addEventListener('dragover', (e) => {
@@ -173,14 +175,19 @@ function setupEventListeners() {
     });
 
     document.addEventListener('paste', (e) => {
-        const items = e.clipboardData.items;
+        const items = e.clipboardData?.items;
+        if (!items) return;
         const files = [];
         for (let i = 0; i < items.length; i++) {
             if (items[i].kind === 'file') {
-                files.push(items[i].getAsFile());
+                const file = items[i].getAsFile();
+                if (file) files.push(file);
             }
         }
-        if (files.length > 0) handleFiles(files);
+        if (files.length > 0) {
+            e.preventDefault();
+            handleFiles(files);
+        }
     });
 
     resetBtn.addEventListener('click', reset);
@@ -570,6 +577,7 @@ function downloadImage(item) {
     a.href = item.processedUrl;
     a.download = `unwatermarked_${item.name.replace(/\.[^.]+$/, '')}.png`;
     a.click();
+    window.setTimeout(() => window.location.assign('/'), 1500);
 }
 
 function setupSlider() {

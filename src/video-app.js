@@ -805,6 +805,10 @@ function triggerDownload(href, filename) {
     anchor.remove();
 }
 
+function returnHomeAfterDownload() {
+    window.setTimeout(() => window.location.assign('/'), 1500);
+}
+
 async function exportQueuedVideo(file, signal) {
     await setFile(file);
     signal.throwIfAborted();
@@ -845,6 +849,7 @@ async function runBatch() {
         `Batch processing complete: ${summary.done}/${summary.total} succeeded. Results were downloaded automatically.`,
         summary.done ? 'success' : 'warn'
     );
+    if (summary.done > 0) returnHomeAfterDownload();
 }
 
 function handleIncomingFiles(fileList) {
@@ -1041,6 +1046,7 @@ function setupEvents() {
     els.relocatedReviewPresetBtn.addEventListener('click', applyRelocatedReviewPreset);
     els.downloadBtn.addEventListener('click', (event) => {
         if (!state.processedUrl || state.running) event.preventDefault();
+        else returnHomeAfterDownload();
     });
     els.playPauseBtn.addEventListener('click', togglePlayback);
     els.scrubber.addEventListener('input', (event) => {
