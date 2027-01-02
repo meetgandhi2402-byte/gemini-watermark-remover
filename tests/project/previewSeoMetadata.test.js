@@ -20,6 +20,7 @@ test('website and preview pages should use English language metadata and copy', 
         'public/index.html',
         'public/dev-preview.html',
         'public/video-preview.html',
+        'public/privacy.html',
         'public/tampermonkey-worker-probe.html'
     ]) {
         const html = await readText(relativePath);
@@ -53,6 +54,20 @@ test('ads.txt should authorize the configured AdSense publisher with Google', as
     const adsTxt = await readText('public/ads.txt');
 
     assert.equal(adsTxt, 'google.com, pub-9172447280236259, DIRECT, f08c47fec0942fa0\n');
+});
+
+test('AdSense pages should link to a privacy policy with Google advertising disclosures', async () => {
+    const policy = await readText('public/privacy.html');
+
+    for (const relativePath of ['public/dev-preview.html', 'public/video-preview.html']) {
+        const html = await readText(relativePath);
+        assert.match(html, /href="\.\/privacy\.html"/i, `${relativePath} should link to the privacy policy`);
+    }
+    assert.match(policy, /Google AdSense ads/i);
+    assert.match(policy, /Third-party vendors, including Google, use\s+cookies/i);
+    assert.match(policy, /Google's advertising cookies allow Google and its partners/i);
+    assert.match(policy, /https:\/\/www\.google\.com\/settings\/ads/);
+    assert.match(policy, /https:\/\/www\.aboutads\.info\/choices\//);
 });
 
 test('public root page should provide the userscript download', async () => {
